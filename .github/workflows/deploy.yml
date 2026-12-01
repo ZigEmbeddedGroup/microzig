@@ -4,6 +4,7 @@ permissions:
   contents: write
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - "*.*.*"
@@ -32,7 +33,7 @@ jobs:
       - name: Assemble Packages
         run: ./tools/release/zig-out/bin/release https://github.com/ZigEmbeddedGroup/microzig/releases/download
 
-      - name: Create Release Draft
+      - name: Create Release
         uses: ncipollo/release-action@v1
         id: create_release
         with:
@@ -41,3 +42,36 @@ jobs:
           draft: false
           generateReleaseNotes: true
           artifacts: release-out/${{ env.MICROZIG_VERSION }}/*
+
+  build-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+
+      - name: Build Website
+        run: zig build
+        working-directory: ./website
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        id: deployment
+        with:
+          path: website/zig-out
+
+  deploy-website:
+    needs: build-website
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
