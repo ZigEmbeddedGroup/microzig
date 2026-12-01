@@ -212,10 +212,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
       - name: Setup Zig
         uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.0-dev.1471+ff10b90bc
+
       - name: Build Website
         run: zig build
         working-directory: website
