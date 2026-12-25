@@ -704,17 +704,17 @@ pub fn MicroBuild(port_select: PortSelect) type {
 
             /// Adds an include path to the firmware.
             pub fn add_include_path(fw: *Firmware, path: LazyPath) void {
-                fw.exe.addIncludePath(path);
+                fw.exe.root_module.addIncludePath(path);
             }
 
             /// Adds a system include path to the firmware.
             pub fn add_system_include_path(fw: *Firmware, path: LazyPath) void {
-                fw.exe.addSystemIncludePath(path);
+                fw.exe.root_module.addSystemIncludePath(path);
             }
 
             /// Adds a c source file to the firmware.
             pub fn add_c_source_file(fw: *Firmware, source: Build.Module.CSourceFile) void {
-                fw.exe.addCSourceFile(source);
+                fw.exe.root_module.addCSourceFile(source);
             }
 
             /// Adds options to your application.
