@@ -107,14 +107,10 @@ pub const SystemControlBlock = extern struct {
         /// Usage Fault Status Register.
         UFSR: shared.scb.UFSR,
     }),
-    /// MemManage Fault Status Register
-    MMSR: u32,
-    /// BusFault Status Register
-    BFSR: u32,
-    /// UsageFault Status Register
-    UFSR: u32,
     /// HardFault Status Register
     HFSR: mmio.Mmio(shared.scb.HFSR),
+    /// Debug Fault Status Register
+    DFSR: u32,
     /// MemManage Fault Address Register
     MMAR: u32,
     /// BusFault Address Register
